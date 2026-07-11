@@ -22,12 +22,16 @@ async def startup_event():
         logger.warning("Gemini API key not found. AI features will use fallback responses.")
 
 # Set up CORS
+import os
+env_origins = os.getenv("ALLOWED_ORIGINS", "")
+dynamic_origins = [o.strip() for o in env_origins.split(",") if o.strip()]
+
 allow_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:8000",
     "http://127.0.0.1:8000"
-]
+] + dynamic_origins
 
 app.add_middleware(
     CORSMiddleware,
